@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Private areas
+Disallow: /Backend/
+Disallow: /logs/
+Disallow: /Frontend/dashboard.html
+
+Sitemap: https://zetapilates.com/sitemap.xml

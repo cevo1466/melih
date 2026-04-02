@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Paneli | Zeta Pilates</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { zeta: { pink: '#FFC0CB', dark: '#1A1A1A', cream: '#FAFAFA', gold: '#D4AF37', success: '#10B981' } },
+                    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-zeta-cream text-zeta-dark min-h-screen font-sans" x-data x-init="$store.app.init()">
+
+    <!-- Dashboard Sidebar / Topbar -->
+    <nav class="bg-white border-b border-gray-100 py-4 px-6 fixed w-full top-0 z-50 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="text-xl font-serif font-bold tracking-widest">ZETA<span class="text-zeta-gold text-2xl">.</span></a>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="text-sm font-medium text-gray-600 hidden md:block">
+                Hoş geldin, <span x-text="$store.app.user?.full_name"></span>
+            </div>
+            <button @click="$store.app.logout()" class="text-sm text-red-500 hover:text-red-600 font-medium px-4 py-2 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                Çıkış Yap
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-6 max-w-7xl mx-auto">
+        
+        <!-- Loading State -->
+        <div x-show="$store.app.loading" class="flex justify-center items-center py-20" style="display: none;">
+            <svg class="animate-spin h-8 w-8 text-zeta-pink" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        </div>
+
+        <div x-show="!$store.app.loading" style="display: none;">
+            <div class="mb-10">
+                <h1 class="text-3xl font-serif text-zeta-dark mb-2">Genel Bakış</h1>
+                <p class="text-gray-500 font-light">Üyelik bilgilerinizi ve ders programınızı buradan takip edebilirsiniz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column: Packages & Progress -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <h2 class="text-xl font-serif text-zeta-dark border-b border-gray-200 pb-2">Aktif Paketleriniz</h2>
+
+                    <template x-if="$store.app.packages.length === 0">
+                        <!-- Modern Onboarding Panel -->
+                        <div class="bg-white p-8 md:p-10 rounded-3xl border border-zeta-pink/30 shadow-[0_15px_30px_rgba(255,182,193,0.15)] relative overflow-hidden">
+                            <!-- Decorative blobs behind -->
+                            <div class="absolute -top-16 -right-16 w-48 h-48 bg-zeta-pink opacity-10 blur-3xl rounded-full"></div>
+                            <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-zeta-gold opacity-10 blur-3xl rounded-full"></div>
+                            
+                            <div class="relative z-10 text-center max-w-lg mx-auto">
+                                <span class="inline-block px-4 py-1.5 bg-zeta-pink/10 text-zeta-pink font-bold uppercase tracking-widest text-xs rounded-full mb-6">Ailemize Hoş Geldiniz!</span>
+                                <h3 class="text-3xl font-serif text-zeta-dark mb-4">İlk Adımınızı Atın.</h3>
+                                <p class="text-gray-500 font-light mb-10 text-lg">Zeta Pilates'te size özel programınızı oluşturmak veya stüdyomuzu tanımak için aşağıdaki seçeneklerden birini kullanın.</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- CTA 1: Deneme Dersi -->
+                                    <button @click="$store.app.contactViaWhatsApp('trial')" class="group relative overflow-hidden rounded-2xl p-6 bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer flex flex-col justify-between min-h-[140px]">
+                                        <div class="flex items-center gap-3 mb-2">
+                                            <svg class="w-8 h-8 opacity-90" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                                            <span class="font-medium">Deneme Dersi</span>
+                                        </div>
+                                        <p class="text-sm text-green-50 font-light leading-relaxed mb-4">Stüdyomuzu ziyaret edin, eğitmenimizle tanışın.</p>
+                                        <div class="text-xs font-bold uppercase tracking-wider flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                                            HEMEN OLUŞTUR <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                        </div>
+                                    </button>
+
+                                    <!-- CTA 2: Paket Seçimi Açılır Menü (Alpine State ile) -->
+                                    <div x-data="{ open: false }" class="relative">
+                                        <button @click="open = !open" @click.away="open = false" class="w-full h-full rounded-2xl p-6 bg-zeta-dark text-white shadow-xl hover:-translate-y-1 transition-all duration-300 text-left flex flex-col justify-between min-h-[140px]">
+                                            <div class="flex items-center gap-3 mb-2">
+                                                <svg class="w-7 h-7 text-zeta-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                                <span class="font-medium">Paket Seç & Satın Al</span>
+                                            </div>
+                                            <p class="text-sm text-gray-300 font-light leading-relaxed mb-4">Kendinize en uygun ders programını inceleyin.</p>
+                                            <div class="text-xs font-bold text-zeta-gold uppercase tracking-wider flex items-center gap-1">
+                                                SEÇENEKLERİ GÖR <svg class="w-4 h-4 transition-transform duration-300" :class="{'rotate-180': open}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                            </div>
+                                        </button>
+
+                                        <!-- Paket Seçenekleri Popup (Absolute Position) -->
+                                        <div x-show="open" 
+                                             x-transition:enter="transition ease-out duration-200"
+                                             x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                                             x-transition:leave="transition ease-in duration-100"
+                                             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                                             x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                                             class="absolute bottom-full left-0 mb-4 w-full md:w-[22rem] z-20 bg-white border border-gray-100 shadow-[0_20px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden" style="display: none;">
+                                            <div class="p-3 bg-gray-50 border-b border-gray-100 text-left text-xs uppercase font-bold text-gray-400 tracking-wider">İlgilendiğiniz Paketi Seçin</div>
+                                            <div class="flex flex-col text-left">
+                                                <button @click="$store.app.contactViaWhatsApp('package', 'Birebir VIP Özel Ders')" class="p-4 hover:bg-zeta-cream transition-colors border-b border-gray-50 flex items-center justify-between group">
+                                                    <div>
+                                                        <span class="block font-medium text-zeta-dark">Birebir VIP</span>
+                                                        <span class="text-xs text-gray-400">₺8.000 / 10 Ders</span>
+                                                    </div>
+                                                    <svg class="w-4 h-4 text-zeta-gold opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                                </button>
+                                                <button @click="$store.app.contactViaWhatsApp('package', 'Düet Ders')" class="p-4 hover:bg-zeta-cream transition-colors border-b border-gray-50 flex items-center justify-between group">
+                                                    <div>
+                                                        <span class="block font-medium text-zeta-dark">Düet Ders (İki Kişi)</span>
+                                                        <span class="text-xs text-gray-400">₺6.000 / 10 Ders</span>
+                                                    </div>
+                                                    <svg class="w-4 h-4 text-zeta-gold opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                                </button>
+                                                <button @click="$store.app.contactViaWhatsApp('package', 'Grup Dersleri')" class="p-4 hover:bg-zeta-cream transition-colors flex items-center justify-between group">
+                                                    <div>
+                                                        <span class="block font-medium text-zeta-dark">Grup Dersleri</span>
+                                                        <span class="text-xs text-gray-400">₺5.000 / 10 Ders</span>
+                                                    </div>
+                                                    <svg class="w-4 h-4 text-zeta-gold opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template x-for="pkg in $store.app.packages" :key="pkg.package_name">
+                        <div class="zeta-card p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                            <div>
+                                <div class="inline-block px-3 py-1 bg-zeta-cream border border-zeta-gold/30 text-zeta-gold text-xs uppercase tracking-wider font-bold rounded-full mb-3" border x-text="pkg.package_type"></div>
+                                <h3 class="text-xl font-medium text-zeta-dark mb-1" x-text="pkg.package_name"></h3>
+                                <p class="text-sm text-gray-500 font-light">Toplam alınan ders: <span class="font-medium" x-text="pkg.total_sessions_taken"></span></p>
+                            </div>
+                            
+                            <!-- Circular Progress Concept (Simple CSS implementation) -->
+                            <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-2xl w-full md:w-auto">
+                                <div class="text-center">
+                                    <div class="text-3xl font-serif text-zeta-dark leading-none bg-white w-16 h-16 rounded-full flex items-center justify-center shadow-sm" x-text="pkg.remaining_sessions"></div>
+                                </div>
+                                <div class="text-sm text-gray-600 font-medium">
+                                    Kalan<br/><span class="text-xs font-light text-gray-400">Ders Hakkı</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Right Column: Schedule -->
+                <div class="space-y-8">
+                    <h2 class="text-xl font-serif text-zeta-dark border-b border-gray-200 pb-2">Gelecek Dersler</h2>
+
+                    <div class="bg-white rounded-3xl p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border border-gray-100 h-full min-h-[300px]">
+                        <template x-if="$store.app.schedules.length === 0">
+                            <div class="flex flex-col items-center justify-center h-full text-center text-gray-400 py-10">
+                                <svg class="w-10 h-10 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <span>Planlanmış yaklaşan dersiniz bulunmuyor.</span>
+                            </div>
+                        </template>
+
+                        <div class="space-y-4">
+                            <template x-for="sch in $store.app.schedules" :key="sch.class_date + sch.class_time">
+                                <div class="flex gap-4 p-4 rounded-2xl border border-gray-50 hover:bg-gray-50 transition-colors group">
+                                    <div class="bg-zeta-cream text-zeta-dark w-14 h-14 rounded-xl flex flex-col items-center justify-center flex-shrink-0 group-hover:bg-zeta-pink/20 transition-colors">
+                                        <span class="text-xs font-bold uppercase text-zeta-gold" x-text="new Date(sch.class_date).toLocaleDateString('tr-TR', { month: 'short' })"></span>
+                                        <span class="text-xl font-serif leading-none" x-text="new Date(sch.class_date).getDate()"></span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-zeta-dark" x-text="sch.class_type + ' Dersi'"></h4>
+                                        <div class="flex items-center gap-2 text-sm text-gray-500 mt-1">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            <span x-text="sch.class_time.substring(0,5)"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

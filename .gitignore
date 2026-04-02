@@ -1,0 +1,29 @@
+# Veritabanı ve SMTP şifreleri içeren yapılandırma dosyaları - GÜVENLİK İÇİN KESİNLİKLE YÜKLENMEMELİ
+Backend/api/config.php
+
+# Log dosyaları
+logs/
+*.log
+php_errors.log
+
+# Büyük medya ve arşiv dosyaları
+*.zip
+*.tar.gz
+*.rar
+zetapilates.zip
+Videolar/
+Fotoğraflar/
+QRkod.jpeg
+
+# İşletim sistemi ve IDE dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent/AI sistem klasörleri (Opsiyonel, sadece kodu paylaşmak istiyorsanız)
+.agent/
+.gemini/
+
+# Vendor klasörü (Bağımlılıklar GitHub'dan indirilmelidir, ancak proje yapınızda direkt barındırıyorsanız yorum satırına alabilirsiniz. Şimdilik engelliyorum, composer.json varsa vendor repoda tutulmaz)
+# Backend/vendor/

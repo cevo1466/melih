@@ -1,0 +1,86 @@
+/* Frontend/css/style.css */
+
+/* Custom Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Base Overrides for Topography and Geometry */
+body {
+    background-color: #FAFAFA; /* Soft cream/white */
+    color: #1A1A1A;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #FFB6C1; /* Pastel Pink */
+    border-radius: 10px;
+}
+
+/* Utility to hide elements for GSAP reveals */
+.reveal {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Hover effects */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* Layered Depth - Images */
+.layered-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.layered-asset {
+    position: absolute;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08); /* Soft offset shadow */
+    object-fit: cover;
+}
+
+/* Gradient text utility */
+.text-gradient {
+    background: linear-gradient(135deg, #FFB6C1 0%, #E8A87C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Navigation Blur (Glass with strong borders, anti-safe-harbor) */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Modern sharp-yet-soft card */
+.zeta-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+.zeta-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(255, 182, 193, 0.2);
+    border-color: rgba(255, 182, 193, 0.8);
+}
